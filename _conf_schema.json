@@ -1,0 +1,109 @@
+{
+  "listen_host": {
+    "description": "本机监听地址（仅允许回环地址）",
+    "type": "string",
+    "default": "127.0.0.1",
+    "hint": "安全起见仅允许 127.0.0.1、::1 或 localhost，禁止暴露到 0.0.0.0。"
+  },
+  "listen_port": {
+    "description": "本机桥接监听端口",
+    "type": "int",
+    "default": 8179,
+    "hint": "与 DSH「设置 → B站养鱼」中的 astrbot_base_url 端口一致（默认 8179，请避免与本机其他服务端口冲突）。"
+  },
+  "auth_token": {
+    "description": "桥接鉴权 Bearer Token",
+    "type": "string",
+    "secret": true,
+    "default": "",
+    "hint": "留空时首次启动自动生成高强度随机密钥并持久化（可在绑定的本人 QQ 私聊发送 /鱼桥 密钥 查看）；也可自定义填写（至少 6 位无空格 ASCII 字符），需与 DSH 养鱼设置中的 astrbot_token 一致。"
+  },
+  "owner_qq": {
+    "description": "目标用户 QQ 号",
+    "type": "string",
+    "default": "",
+    "hint": "填写接收择优转分享的本人 QQ 号；也可在 QQ 私聊发送 /鱼桥 绑定 精确锁定会话。"
+  },
+  "platform_id": {
+    "description": "QQ 平台实例 ID（自动回退用）",
+    "type": "string",
+    "default": "aiocqhttp",
+    "hint": "尚未手动执行 /鱼桥 绑定 时，结合 owner_qq 拼接 <platform_id>:FriendMessage:<owner_qq> 用于记忆作用域与私聊投递。"
+  },
+  "persona_id": {
+    "description": "对话使用的人设",
+    "type": "string",
+    "default": "",
+    "_special": "select_persona",
+    "hint": "留空时优先跟随绑定私聊会话的人设。"
+  },
+  "provider_id": {
+    "description": "交流与评估使用的模型",
+    "type": "string",
+    "default": "",
+    "_special": "select_provider",
+    "hint": "留空时跟随绑定私聊会话当前聊天模型。"
+  },
+  "livingmemory_enabled": {
+    "description": "接入 LivingMemory 长期记忆读写",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后回复桥接对话时会检索相关记忆，并在交流结束时将摘要写入绑定私聊作用域的 LivingMemory，方便后续在 QQ 问起时自然回忆。"
+  },
+  "max_turns_per_session": {
+    "description": "服务端单次会话最大追聊轮数硬上限",
+    "type": "int",
+    "default": 5,
+    "slider": {"min": 0, "max": 10, "step": 1},
+    "hint": "服务端兜底硬顶，防止外部请求无限追聊；0 表示只收首条并回复一次。"
+  },
+  "llm_timeout_seconds": {
+    "description": "单次模型调用超时（秒）",
+    "type": "int",
+    "default": 60,
+    "slider": {"min": 10, "max": 300, "step": 5}
+  },
+  "timezone": {
+    "description": "每日额度结算时区",
+    "type": "string",
+    "default": "Asia/Shanghai"
+  },
+  "forward_to_owner_enabled": {
+    "description": "允许择优通过 QQ 私聊转分享给绑定用户",
+    "type": "bool",
+    "default": true,
+    "hint": "在桥接交流收尾时由角色克制判断；仅在评分达标且符合下方限额与冷却时主动发 QQ。"
+  },
+  "forward_daily_limit": {
+    "description": "每天最多主动 QQ 转分享条数",
+    "type": "int",
+    "default": 2,
+    "slider": {"min": 0, "max": 10, "step": 1},
+    "hint": "保持克制不刷屏，建议 1～2 条/天。"
+  },
+  "forward_cooldown_minutes": {
+    "description": "两次主动 QQ 转分享最短间隔（分钟）",
+    "type": "int",
+    "default": 180,
+    "slider": {"min": 10, "max": 1440, "step": 10}
+  },
+  "forward_dedup_days": {
+    "description": "同一 BV 视频不重复转分享天数",
+    "type": "int",
+    "default": 30,
+    "slider": {"min": 1, "max": 90, "step": 1}
+  },
+  "forward_min_score": {
+    "description": "用户未收到 B 站私信时的 QQ 转分享最低分（0–10）",
+    "type": "int",
+    "default": 8,
+    "slider": {"min": 0, "max": 10, "step": 1}
+  },
+  "already_shared_min_score": {
+    "description": "用户已收到 B 站私信时的感想分享最低分（0–10）",
+    "type": "int",
+    "default": 9,
+    "slider": {"min": 0, "max": 10, "step": 1},
+    "hint": "当外部伴侣本轮已发过 B 站私信时，大幅提高门槛；设为 10 或更高实际等效几乎不重复打扰，命中时也只聊感想不重复贴链接。"
+  }
+}

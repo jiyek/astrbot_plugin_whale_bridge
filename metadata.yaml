@@ -1,0 +1,7 @@
+name: astrbot_plugin_whale_bridge
+display_name: B站伴侣桥接 · 多轮互动与择优分享
+desc: 仅本机 127.0.0.1 鉴权接收外部 B 站伴侣的视频分享，接入当前人设与 LivingMemory 长期记忆进行受控交流，并择优通过 QQ 私聊转分享。
+version: v0.1.0
+author: jiyek
+repo: ""
+astrbot_version: ">=4.29.3"
